@@ -1,0 +1,17 @@
+{
+  "id": "asteroids",
+  "name": "Asteroids game",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Asteroids game for 128x64 screens with 4 buttons, like Pixl.js. BTN4/BTN3 (bottom) rotate, BTN1 (top left) thrusts and BTN2 (top right) fires or restarts. Based on the [Asteroids Game](https://www.espruino.com/Asteroids+Game) example ([source](https://github.com/espruino/EspruinoDocs/blob/master/examples/Asteroids%20Game.js)).",
+  "tags": "game",
+  "needsFeatures": [
+    "GRAPHICS"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde",
+      "url": "app.js"
+    }
+  ]
+}

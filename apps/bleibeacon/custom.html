@@ -1,0 +1,97 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="../../css/spectre.min.css">
+  </head>
+  <body>
+
+    <div class="form-group">
+      <label class="form-label" for="uuid">UUID</label>
+      <div class="input-group">
+        <input type="text" id="uuid" class="form-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        <button id="random" class="btn input-group-btn">Random</button>
+      </div>
+      <p class="form-input-hint">32 hex digits (dashes optional). All beacons in one deployment usually share a UUID.</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="major">Major (0-65535)</label>
+      <input type="number" id="major" class="form-input" min="0" max="65535" value="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="minor">Minor (0-65535)</label>
+      <input type="number" id="minor" class="form-input" min="0" max="65535" value="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="rssi">Measured power: signal strength at 1m, in dBm</label>
+      <input type="number" id="rssi" class="form-input" min="-127" max="0" value="-59">
+    </div>
+    <div class="form-group">
+      <label class="form-checkbox">
+        <input type="checkbox" id="normal" checked>
+        <i class="form-icon"></i> Also advertise the device's normal name, so you can still find it and connect to it
+      </label>
+    </div>
+    <p>Click <button id="upload" class="btn btn-primary">Upload</button></p>
+    <p>The device can't advertise while something is connected to it, so the beacon starts once you disconnect.</p>
+
+    <script src="../../core/lib/customize.js"></script>
+
+    <script>
+      function randomUUID() {
+        var b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        b[6] = (b[6] & 0x0f) | 0x40; // version 4
+        b[8] = (b[8] & 0x3f) | 0x80; // variant
+        var h = Array.from(b).map(x => x.toString(16).padStart(2,"0")).join("");
+        return h.substr(0,8)+"-"+h.substr(8,4)+"-"+h.substr(12,4)+"-"+h.substr(16,4)+"-"+h.substr(20);
+      }
+      document.getElementById("uuid").value = randomUUID();
+      document.getElementById("random").addEventListener("click", function() {
+        document.getElementById("uuid").value = randomUUID();
+      });
+
+      function getInt(id, min, max) {
+        var v = document.getElementById(id).value.trim();
+        if (!/^-?\d+$/.test(v) || parseInt(v)<min || parseInt(v)>max)
+          throw new Error(`${id} must be a whole number between ${min} and ${max}`);
+        return parseInt(v);
+      }
+
+      // When the 'upload' button is clicked...
+      document.getElementById("upload").addEventListener("click", function() {
+        var hex = document.getElementById("uuid").value.replace(/[\s-]/g,"");
+        if (!/^[0-9a-fA-F]{32}$/.test(hex)) {
+          alert("The UUID must be 32 hex digits, for example "+randomUUID());
+          return;
+        }
+        var options;
+        try {
+          options = {
+            uuid : hex.match(/../g).map(x => parseInt(x,16)),
+            major : getInt("major", 0, 65535),
+            minor : getInt("minor", 0, 65535),
+            rssi : getInt("rssi", -127, 0)
+          };
+        } catch (e) {
+          alert(e.message);
+          return;
+        }
+        var adv = `require("ble_ibeacon").get(${JSON.stringify(options)})`;
+        if (document.getElementById("normal").checked)
+          adv += `,\n  {} // normal advertising packet with name/etc`;
+        // build the app's text using a templated String
+        var app = `// iBeacon - from https://www.espruino.com/iBeacon
+NRF.setAdvertising([
+  ${adv}
+], {interval:100});
+`;
+        // send finished app
+        sendCustomizedApp({
+          storage:[
+            {name:".bootcde", url:"app.js", content:app},
+          ]
+        });
+      });
+
+    </script>
+  </body>
+</html>

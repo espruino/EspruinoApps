@@ -1,0 +1,17 @@
+{
+  "id": "bleibeacon",
+  "name": "Bluetooth iBeacon",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Configure your device to be an [iBeacon](https://developer.apple.com/ibeacon/) with your own UUID, major and minor values. Based on the [iBeacon](https://www.espruino.com/iBeacon) tutorial ([source](https://github.com/espruino/EspruinoDocs/blob/master/tutorials/iBeacon.md)).",
+  "tags": "bluetooth",
+  "custom": "custom.html",
+  "needsFeatures": [
+    "BLE"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "blemusic",
+  "name": "Bluetooth Music Control",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Use your device's button as a Bluetooth media remote: a short press plays or pauses, a long press skips to the next track. Based on the [BLE Music Control](https://www.espruino.com/BLE+Music+Control) tutorial ([source](https://github.com/espruino/EspruinoDocs/blob/master/tutorials/BLE%20Music%20Control.md)).",
+  "tags": "bluetooth,hid",
+  "readme": "README.md",
+  "needsFeatures": [
+    "BLE",
+    "BLEHID"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde",
+      "url": "app.js"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pixlpong",
+  "name": "Pixl.js Multiplayer Pong",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Two-player Pong for two Pixl.js boards, played over Bluetooth. Install it on both, choose 'Wait for connection' on one and select it from the list on the other. BTN1/BTN4 move your bat, BTN2 ends the game. Based on the [Pixl.js Multiplayer Pong](https://www.espruino.com/Pixl.js+Multiplayer+Pong) example ([source](https://github.com/espruino/EspruinoDocs/blob/master/examples/Pixl.js%20Multiplayer%20Pong.js)).",
+  "tags": "game,bluetooth",
+  "readme": "README.md",
+  "needsFeatures": [
+    "BLE",
+    "GRAPHICS"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde",
+      "url": "app.js"
+    }
+  ]
+}

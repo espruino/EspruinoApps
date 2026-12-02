@@ -1,0 +1,17 @@
+{
+  "id": "platformer",
+  "name": "Platform game",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Simple Mario-style platform game for Pixl.js. BTN4/BTN3 (bottom) move left and right, BTN1 (top left) jumps; hit the ? blocks for coins. Based on the [Platform Game](https://www.espruino.com/Platform+Game) example ([source](https://github.com/espruino/EspruinoDocs/blob/master/examples/Platform%20Game.js)).",
+  "tags": "game",
+  "needsFeatures": [
+    "GRAPHICS"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde",
+      "url": "app.js"
+    }
+  ]
+}

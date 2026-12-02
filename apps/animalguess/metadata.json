@@ -1,0 +1,17 @@
+{
+  "id": "animalguess",
+  "name": "Animal Guessing Game",
+  "icon": "icon.png",
+  "version": "0.01",
+  "description": "Think of an animal, answer the questions in the menu, and it'll tell you which animal it is. Based on the [Animal Guessing Game](https://www.espruino.com/Animal+Guessing+Game) example ([source](https://github.com/espruino/EspruinoDocs/blob/master/examples/Animal%20Guessing%20Game.js)).",
+  "tags": "game",
+  "needsFeatures": [
+    "GRAPHICS"
+  ],
+  "storage": [
+    {
+      "name": ".bootcde",
+      "url": "app.js"
+    }
+  ]
+}
