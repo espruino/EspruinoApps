@@ -1,4 +1,8 @@
+if (E.getBattery===undefined)
+  E.getBattery = ()=>100;
+
 var slowTimeout; //< After 60s we revert to slow advertising
+//https://www.espruino.com/BTHome
 
 // Update the data we're advertising here
 function updateAdvertising(buttonState) {
