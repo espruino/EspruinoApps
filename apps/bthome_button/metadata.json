@@ -2,7 +2,7 @@
   "id": "bthome_button",
   "name": "BTHome Button",
   "icon": "icon.png",
-  "version": "0.03",
+  "version": "0.04",
   "description": "Turn your device into a BTHome/Home Assistant compatible button",
   "tags": "bluetooth,homeassistant",
   "readme": "README.md",
